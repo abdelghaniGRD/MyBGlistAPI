@@ -1,0 +1,353 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "MyBGlist",
+    "version": "1.0"
+  },
+  "paths": {
+    "/BoardGames": {
+      "get": {
+        "tags": [
+          "BoardGames"
+        ],
+        "operationId": "GetBoardGames",
+        "parameters": [
+          {
+            "name": "PageIndex",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "PageSize",
+            "in": "query",
+            "schema": {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer",
+              "format": "int32",
+              "default": 10
+            }
+          },
+          {
+            "name": "SortColumn",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "Name"
+            }
+          },
+          {
+            "name": "SortOrder",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "ASC"
+            }
+          },
+          {
+            "name": "FilterQuery",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": null
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoardGameArrayRestDTO"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoardGameArrayRestDTO"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoardGameArrayRestDTO"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BoardGame": {
+        "required": [
+          "bggRank",
+          "complexityAverage",
+          "createdDate",
+          "id",
+          "lastModifiedDate",
+          "maxPlayers",
+          "minAge",
+          "minPlayers",
+          "name",
+          "ownedUsers",
+          "playTime",
+          "ratingAverage",
+          "usersRated",
+          "year"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "name": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "year": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "minPlayers": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "maxPlayers": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "playTime": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "minAge": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "usersRated": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "ratingAverage": {
+            "type": "number",
+            "format": "double"
+          },
+          "bggRank": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "complexityAverage": {
+            "type": "number",
+            "format": "double"
+          },
+          "ownedUsers": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "createdDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "lastModifiedDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "boardGames_Domains": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BoardGames_Domains"
+            },
+            "nullable": true
+          },
+          "boardGames_Mechanics": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BoardGames_Mechanics"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "BoardGameArrayRestDTO": {
+        "type": "object",
+        "properties": {
+          "pageIndex": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "recordCount": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BoardGame"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "BoardGames_Domains": {
+        "required": [
+          "boardGameId",
+          "createdDate",
+          "domainId"
+        ],
+        "type": "object",
+        "properties": {
+          "boardGameId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "domainId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "createdDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "boardGame": {
+            "$ref": "#/components/schemas/BoardGame"
+          },
+          "domain": {
+            "$ref": "#/components/schemas/Domain"
+          }
+        },
+        "additionalProperties": false
+      },
+      "BoardGames_Mechanics": {
+        "required": [
+          "boardGameId",
+          "createdDate",
+          "mechanicId"
+        ],
+        "type": "object",
+        "properties": {
+          "boardGameId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "mechanicId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "createdDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "boardGame": {
+            "$ref": "#/components/schemas/BoardGame"
+          },
+          "mechanic": {
+            "$ref": "#/components/schemas/Mechanic"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Domain": {
+        "required": [
+          "createdDate",
+          "id",
+          "lastModifiedDate",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "name": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "createdDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "lastModifiedDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "boardGames_Domains": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BoardGames_Domains"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Mechanic": {
+        "required": [
+          "createdDate",
+          "id",
+          "lastModifiedDate",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "name": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "createdDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "lastModifiedDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "boardGames_Mechanics": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BoardGames_Mechanics"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "securitySchemes": {
+      "Bearer": {
+        "type": "http",
+        "description": "Please enter token",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "security": [
+    {
+      "Bearer": [ ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+@MyBGlist_HostAddress = http://localhost:5138
+
+GET {{MyBGlist_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
